@@ -480,6 +480,296 @@ footer {
     border-top: 1px solid var(--purple-deep);
 }
 
+/* ========== CARRITO ========== */
+.cart-fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--purple-accent);
+    border: 2px solid var(--purple-light);
+    box-shadow: 0 6px 24px rgba(155, 77, 139, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1100;
+    transition: all 0.3s ease;
+}
+.cart-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(155, 77, 139, 0.7);
+}
+.cart-fab svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--white);
+    fill: none;
+    stroke-width: 2;
+}
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background: #c9453e;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--purple-dark);
+    transform: scale(0);
+    transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+.cart-count.visible { transform: scale(1); }
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 5, 15, 0.7);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1200;
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90vw;
+    height: 100%;
+    background: linear-gradient(160deg, var(--purple-dark), var(--purple-deep));
+    border-left: 1px solid var(--purple-main);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+}
+.cart-panel.open { transform: translateX(0); }
+
+.cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--purple-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.cart-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+}
+.cart-close {
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0;
+}
+.cart-close:hover { color: var(--purple-light); }
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+}
+.cart-empty {
+    text-align: center;
+    color: var(--gray);
+    padding: 3rem 1rem;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+.cart-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(107, 45, 91, 0.4);
+}
+.cart-item-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--purple-deep);
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+.cart-item-variant {
+    font-size: 0.78rem;
+    color: var(--purple-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+}
+.cart-item-price {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-weight: 600;
+}
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.cart-qty-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    background: transparent;
+    border: 1px solid var(--purple-main);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+.cart-qty-btn:hover:not(:disabled) {
+    border-color: var(--purple-light);
+    background: rgba(155, 77, 139, 0.15);
+}
+.cart-qty-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.cart-qty-value {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    margin-left: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+.cart-item-remove:hover { color: #c9453e; }
+
+.cart-footer {
+    padding: 1.5rem;
+    border-top: 1px solid var(--purple-main);
+}
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+.cart-total-label {
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+.cart-total-amount {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--purple-light);
+}
+.cart-checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 50px;
+    background: #25D366;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.cart-checkout:hover:not(:disabled) {
+    background: #1ebe5a;
+    box-shadow: 0 0 24px rgba(37, 211, 102, 0.5);
+}
+.cart-checkout:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.cart-checkout svg { width: 20px; height: 20px; fill: currentColor; }
+.cart-clear {
+    display: block;
+    width: 100%;
+    margin-top: 0.7rem;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.cart-clear:hover { color: #c9453e; }
+
+/* Toast notificación */
+.cart-toast {
+    position: fixed;
+    bottom: 6.5rem;
+    right: 2rem;
+    background: var(--purple-accent);
+    color: var(--white);
+    padding: 0.8rem 1.4rem;
+    border-radius: 50px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    box-shadow: 0 6px 24px rgba(155, 77, 139, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1400;
+    pointer-events: none;
+}
+.cart-toast.show { opacity: 1; transform: translateY(0); }
+.cart-toast svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 2.5; }
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 768px) {
     header { padding: 0.8rem 1.5rem; }
@@ -496,6 +786,8 @@ footer {
 @media (max-width: 480px) {
     .products-grid { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; }
     .footer-links { flex-direction: column; gap: 1rem; }
+    .cart-fab { bottom: 1.5rem; right: 1.5rem; width: 54px; height: 54px; }
+    .cart-toast { right: 1.5rem; bottom: 5.5rem; left: 1.5rem; justify-content: center; }
 }
 </style>
 </head>
@@ -771,6 +1063,39 @@ footer {
     <p class="footer-copyright" data-i18n="footer.copyright">© 2025 She No More. Todos los derechos reservados.</p>
 </footer>
 
+<!-- CARRITO: botón flotante -->
+<div class="cart-fab" id="cartFab" role="button" aria-label="Carrito">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="cart-count" id="cartCount">0</span>
+</div>
+
+<!-- CARRITO: overlay + panel -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
+    <div class="cart-header">
+        <h2 data-i18n="cart.title">Tu carrito</h2>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span class="cart-total-label" data-i18n="cart.total">Total</span>
+            <span class="cart-total-amount" id="cartTotal">$0 MXN</span>
+        </div>
+        <button class="cart-checkout" id="cartCheckout">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            <span data-i18n="cart.checkout">Finalizar pedido</span>
+        </button>
+        <button class="cart-clear" id="cartClear" data-i18n="cart.clear">Vaciar carrito</button>
+    </div>
+</aside>
+
+<!-- CARRITO: toast -->
+<div class="cart-toast" id="cartToast">
+    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+    <span id="cartToastText" data-i18n="cart.added">Agregado al carrito</span>
+</div>
+
 <script>
 // ============================================================
 // INVENTARIO (basado en archivo del 25 abril 2026)
@@ -805,6 +1130,7 @@ const translations = {
         'promo.title': 'Envío gratis en compras mayores a $800 MXN',
         'promo.text': 'Dentro de la República Mexicana',
         'product.buy': 'Comprar',
+        'product.addcart': 'Agregar al carrito',
         'product.soldout': 'Agotado',
         'product.selectsize': 'Selecciona una talla',
         'product.lastunits': 'Últimas piezas',
@@ -832,6 +1158,13 @@ const translations = {
         'footer.home': 'Inicio',
         'footer.contact': 'Contacto',
         'footer.copyright': '© 2025 She No More. Todos los derechos reservados.',
+        'cart.title': 'Tu carrito',
+        'cart.total': 'Total',
+        'cart.checkout': 'Finalizar pedido',
+        'cart.clear': 'Vaciar carrito',
+        'cart.added': 'Agregado al carrito',
+        'cart.empty': 'Tu carrito está vacío',
+        'cart.remove': 'Quitar',
         'wa.message': '¡Hola! Me interesa comprar: {product}{details} - {qty} {qtyword} - ${total} MXN'
     },
     en: {
@@ -840,6 +1173,7 @@ const translations = {
         'promo.title': 'Free shipping on orders over $800 MXN',
         'promo.text': 'Within Mexico',
         'product.buy': 'Buy',
+        'product.addcart': 'Add to cart',
         'product.soldout': 'Sold out',
         'product.selectsize': 'Select a size',
         'product.lastunits': 'Last units',
@@ -867,6 +1201,13 @@ const translations = {
         'footer.home': 'Home',
         'footer.contact': 'Contact',
         'footer.copyright': '© 2025 She No More. All rights reserved.',
+        'cart.title': 'Your cart',
+        'cart.total': 'Total',
+        'cart.checkout': 'Checkout',
+        'cart.clear': 'Clear cart',
+        'cart.added': 'Added to cart',
+        'cart.empty': 'Your cart is empty',
+        'cart.remove': 'Remove',
         'wa.message': "Hi! I'm interested in buying: {product}{details} - {qty} {qtyword} - ${total} MXN"
     }
 };
@@ -1002,7 +1343,7 @@ function updateCardState(card) {
             stockMsg.className = 'product-stock out';
         } else {
             buyBtn.classList.remove('disabled');
-            buyBtn.textContent = t('product.buy');
+            buyBtn.textContent = t('product.addcart');
             if (stock < LOW_STOCK_THRESHOLD) {
                 stockMsg.textContent = t('product.lastunits');
                 stockMsg.className = 'product-stock low';
@@ -1069,7 +1410,7 @@ function updateCardState(card) {
             if (qtyInput) { qtyInput.disabled = true; qtyInput.value = 0; qtyInput.max = 0; }
         } else {
             buyBtn.classList.remove('disabled');
-            buyBtn.textContent = t('product.buy');
+            buyBtn.textContent = t('product.addcart');
             if (stock < LOW_STOCK_THRESHOLD) {
                 stockMsg.textContent = t('product.lastunits');
                 stockMsg.className = 'product-stock low';
@@ -1183,7 +1524,214 @@ document.querySelectorAll('.product-card').forEach(card => {
 });
 
 // ============================================================
-// BUY → WhatsApp
+// CARRITO
+// ============================================================
+let cart = [];
+try {
+    const saved = localStorage.getItem('snm_cart');
+    if (saved) cart = JSON.parse(saved);
+} catch (e) { cart = []; }
+
+// Sanear carrito guardado: eliminar líneas sin stock y recortar cantidades
+function sanitizeCart() {
+    cart = cart.filter(item => {
+        if (!inventory[item.productKey]) return false;
+        const stock = lineStock(item.productKey, item.gender, item.size);
+        if (stock <= 0) return false;
+        if (item.qty > stock) item.qty = stock;
+        if (item.qty < 1) return false;
+        return true;
+    });
+}
+
+function saveCart() {
+    try { localStorage.setItem('snm_cart', JSON.stringify(cart)); } catch (e) {}
+}
+
+// Genera un identificador único de variante (producto + género + talla)
+function cartLineId(productKey, gender, size) {
+    return [productKey, gender || '', size || ''].join('|');
+}
+
+// Stock disponible para una línea del carrito
+function lineStock(productKey, gender, size) {
+    const inv = inventory[productKey];
+    if (!inv) return 0;
+    if ('unica' in inv) return inv.unica;
+    if (!gender || !inv[gender]) return 0;
+    return inv[gender][size] ?? 0;
+}
+
+function addToCart(productKey, gender, size, qty, imgSrc) {
+    const id = cartLineId(productKey, gender, size);
+    const stock = lineStock(productKey, gender, size);
+    const existing = cart.find(it => it.id === id);
+    if (existing) {
+        existing.qty = Math.min(existing.qty + qty, stock);
+    } else {
+        const priceEl = document.querySelector(`[data-product-key="${productKey}"]`);
+        cart.push({
+            id,
+            productKey,
+            gender: gender || null,
+            size: size || null,
+            qty: Math.min(qty, stock),
+            price: parseFloat(priceEl.dataset.price),
+            img: imgSrc || ''
+        });
+    }
+    saveCart();
+    renderCart();
+    showToast();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(it => it.id !== id);
+    saveCart();
+    renderCart();
+}
+
+function changeCartQty(id, delta) {
+    const item = cart.find(it => it.id === id);
+    if (!item) return;
+    const stock = lineStock(item.productKey, item.gender, item.size);
+    item.qty += delta;
+    if (item.qty <= 0) {
+        removeFromCart(id);
+        return;
+    }
+    if (item.qty > stock) item.qty = stock;
+    saveCart();
+    renderCart();
+}
+
+function clearCart() {
+    cart = [];
+    saveCart();
+    renderCart();
+}
+
+function cartItemCount() {
+    return cart.reduce((sum, it) => sum + it.qty, 0);
+}
+
+function cartTotal() {
+    return cart.reduce((sum, it) => sum + it.price * it.qty, 0);
+}
+
+function lineVariantLabel(item) {
+    const parts = [];
+    if (item.gender) parts.push(t('gender.' + item.gender));
+    if (item.size) parts.push((currentLang === 'es' ? 'Talla ' : 'Size ') + item.size);
+    return parts.join(' · ');
+}
+
+function renderCart() {
+    const countEl = document.getElementById('cartCount');
+    const itemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('cartCheckout');
+    const count = cartItemCount();
+
+    // contador
+    countEl.textContent = count;
+    countEl.classList.toggle('visible', count > 0);
+
+    // lista
+    if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="cart-empty">${t('cart.empty')}</p>`;
+        checkoutBtn.disabled = true;
+    } else {
+        checkoutBtn.disabled = false;
+        itemsEl.innerHTML = cart.map(item => {
+            const name = t('product.' + item.productKey);
+            const variant = lineVariantLabel(item);
+            const lineTotal = (item.price * item.qty).toLocaleString('en-US');
+            return `
+                <div class="cart-item" data-id="${item.id}">
+                    <img class="cart-item-img" src="${item.img}" alt="${name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${name}</div>
+                        ${variant ? `<div class="cart-item-variant">${variant}</div>` : ''}
+                        <div class="cart-item-price">$${lineTotal} MXN</div>
+                        <div class="cart-item-controls">
+                            <button class="cart-qty-btn cart-minus" aria-label="−">−</button>
+                            <span class="cart-qty-value">${item.qty}</span>
+                            <button class="cart-qty-btn cart-plus" aria-label="+">+</button>
+                            <button class="cart-item-remove">${t('cart.remove')}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // listeners de cada línea
+        itemsEl.querySelectorAll('.cart-item').forEach(el => {
+            const id = el.dataset.id;
+            el.querySelector('.cart-minus').addEventListener('click', () => changeCartQty(id, -1));
+            el.querySelector('.cart-plus').addEventListener('click', () => {
+                const item = cart.find(it => it.id === id);
+                const stock = lineStock(item.productKey, item.gender, item.size);
+                if (item.qty < stock) changeCartQty(id, 1);
+            });
+            el.querySelector('.cart-item-remove').addEventListener('click', () => removeFromCart(id));
+        });
+    }
+
+    // total
+    totalEl.textContent = '$' + cartTotal().toLocaleString('en-US') + ' MXN';
+}
+
+// Toast
+let toastTimer = null;
+function showToast() {
+    const toast = document.getElementById('cartToast');
+    document.getElementById('cartToastText').textContent = t('cart.added');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Abrir/cerrar panel
+function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartPanel').classList.add('open');
+}
+function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartPanel').classList.remove('open');
+}
+
+document.getElementById('cartFab').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartOverlay').addEventListener('click', closeCart);
+document.getElementById('cartClear').addEventListener('click', clearCart);
+
+// Checkout → WhatsApp (un solo mensaje)
+document.getElementById('cartCheckout').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    const intro = currentLang === 'es'
+        ? '¡Hola! Quiero hacer el siguiente pedido:'
+        : "Hi! I'd like to place the following order:";
+    const lines = cart.map((item, i) => {
+        const name = t('product.' + item.productKey);
+        const variant = lineVariantLabel(item);
+        const qtyWord = item.qty === 1
+            ? (currentLang === 'es' ? 'unidad' : 'unit')
+            : (currentLang === 'es' ? 'unidades' : 'units');
+        const lineTotal = (item.price * item.qty).toLocaleString('en-US');
+        const variantTxt = variant ? ` (${variant})` : '';
+        return `${i + 1}. ${name}${variantTxt} - ${item.qty} ${qtyWord} - $${lineTotal} MXN`;
+    });
+    const totalLabel = currentLang === 'es' ? 'Total' : 'Total';
+    const total = cartTotal().toLocaleString('en-US');
+    const msg = `${intro}\n\n${lines.join('\n')}\n\n${totalLabel}: $${total} MXN`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+});
+
+// ============================================================
+// AGREGAR AL CARRITO (botón de cada producto)
 // ============================================================
 document.querySelectorAll('.buy-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -1191,44 +1739,24 @@ document.querySelectorAll('.buy-btn').forEach(btn => {
         if (btn.classList.contains('disabled')) return;
         const card = btn.closest('.product-card');
         const productKey = btn.dataset.productKey;
-        const price = parseFloat(btn.dataset.price);
         const inv = inventory[productKey];
         if (!inv) return;
 
-        const productName = t('product.' + productKey);
-        let details = '';
-        let qty = 1;
+        const imgSrc = card.querySelector('.product-image > img')?.src || '';
+        const qtyInput = card.querySelector('.qty-input');
+        const qty = parseInt(qtyInput.value, 10) || 1;
 
-        if ('unica' in inv) {
-            const qtyInput = card.querySelector('.qty-input');
-            qty = parseInt(qtyInput.value, 10) || 1;
-        } else {
+        let gender = null, size = null;
+        if (!('unica' in inv)) {
             const variants = Object.keys(inv);
             const hasGender = !(variants.length === 1 && variants[0] === 'unisex');
-            const gender = card.dataset.selectedGender;
-            const size = card.dataset.selectedSize;
-            const qtyInput = card.querySelector('.qty-input');
-            qty = parseInt(qtyInput.value, 10) || 1;
-            const parts = [];
-            if (hasGender && gender) parts.push(t('gender.' + gender));
-            if (size) parts.push((currentLang === 'es' ? 'Talla ' : 'Size ') + size);
-            if (parts.length) details = ' - ' + parts.join(' - ');
+            gender = hasGender ? card.dataset.selectedGender : 'unisex';
+            size = card.dataset.selectedSize;
+            if (!size) return;
         }
+        if (qty <= 0) return;
 
-        const total = (price * qty).toLocaleString('en-US');
-        const qtyWord = qty === 1
-            ? (currentLang === 'es' ? 'unidad' : 'unit')
-            : (currentLang === 'es' ? 'unidades' : 'units');
-
-        const msg = t('wa.message')
-            .replace('{product}', productName)
-            .replace('{details}', details)
-            .replace('{qty}', qty)
-            .replace('{qtyword}', qtyWord)
-            .replace('{total}', total);
-
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank');
+        addToCart(productKey, gender, size, qty, imgSrc);
     });
 });
 
@@ -1251,6 +1779,9 @@ function setLanguage(lang) {
 
     // refrescar estado de tarjetas (botón comprar / mensajes / etiquetas)
     document.querySelectorAll('.product-card').forEach(card => updateCardState(card));
+
+    // refrescar carrito (nombres de producto, variantes, textos)
+    renderCart();
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -1258,6 +1789,9 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
 });
 
 setLanguage(currentLang);
+sanitizeCart();
+saveCart();
+renderCart();
 </script>
 </body>
 </html>
