@@ -11,23 +11,81 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --purple-dark: #1a0a1f;
-            --purple-deep: #2d1b36;
-            --purple-main: #6b2d5b;
-            --purple-accent: #9b4d8b;
-            --purple-light: #c77dbb;
-            --purple-glow: #e4a5d9;
-            --white: #f5f0f5;
-            --gray: #a89fa8;
+            /* Paleta MADLT - Azul Tormenta */
+            --purple-dark: #0a1420;
+            --purple-deep: #0d1f2d;
+            --purple-main: #1a4a5e;
+            --purple-accent: #2dd4bf;
+            --purple-light: #5eead4;
+            --purple-glow: #99f6e4;
+            --gold: #d4a520;
+            --white: #f0f9ff;
+            --gray: #94a3b8;
         }
+
+        /* ========== RAIN EFFECT ========== */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .rain-container.hidden { opacity: 0; }
+
+        .rain-drop {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: linear-gradient(to bottom, transparent, rgba(45, 212, 191, 0.6));
+            animation: rain-fall linear infinite;
+        }
+
+        @keyframes rain-fall {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* ========== RAIN TOGGLE ========== */
+        .rain-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1001;
+            background: rgba(13, 31, 45, 0.9);
+            border: 1px solid var(--purple-accent);
+            color: var(--purple-accent);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .rain-toggle:hover {
+            background: var(--purple-accent);
+            color: var(--purple-dark);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.4);
+        }
+        .rain-toggle svg { width: 20px; height: 20px; }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Rajdhani', sans-serif;
-            background: 
-                linear-gradient(180deg, rgba(26, 10, 31, 0.9) 0%, rgba(26, 10, 31, 0.85) 50%, rgba(26, 10, 31, 0.9) 100%),
-                url('https://i.ibb.co/7dbF2SSy/Wallpaper.png') center/cover no-repeat fixed;
+            background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple-deep) 50%, var(--purple-dark) 100%);
             color: var(--white);
             overflow-x: hidden;
         }
@@ -38,11 +96,11 @@
             top: 0; left: 0; right: 0;
             z-index: 1000;
             padding: 1rem 2rem;
-            background: linear-gradient(to bottom, rgba(26, 10, 31, 0.98), rgba(26, 10, 31, 0.7));
+            background: linear-gradient(to bottom, rgba(10, 20, 32, 0.98), rgba(10, 20, 32, 0.7));
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
         }
-        header.scrolled { padding: 0.5rem 2rem; background: rgba(26, 10, 31, 0.98); }
+        header.scrolled { padding: 0.5rem 2rem; background: rgba(10, 20, 32, 0.98); }
 
         nav {
             display: grid;
@@ -483,6 +541,24 @@
         .album-card .album-title { font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 0.3rem; }
         .album-card .album-year { color: var(--purple-light); font-size: 0.9rem; letter-spacing: 0.1em; }
 
+        /* Featured Album (MADLT) */
+        .album-card.featured { grid-column: span 2; }
+        .album-card.featured .album-cover { max-width: 350px; margin: 0 auto; }
+        .album-card.featured .album-title { font-size: 1.25rem; }
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gold);
+            color: var(--purple-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+
         /* ========== NOSOTROS ========== */
         .about {
             background: transparent;
@@ -846,6 +922,8 @@
             .discography { padding: 4rem 1.5rem; }
             .singles-grid { gap: 1rem; }
             .album-card .album-title { font-size: 0.95rem; }
+            .album-card.featured { grid-column: span 1; }
+            .rain-toggle { bottom: 1rem; right: 1rem; padding: 0.6rem 1rem; }
             .about-text { font-size: 1rem; line-height: 1.8; }
             .about-highlight { font-size: 1.1rem; letter-spacing: 0.05em; }
             .footer-logo img { max-width: 200px; }
@@ -855,6 +933,17 @@
     </style>
 </head>
 <body>
+    <!-- RAIN EFFECT -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- RAIN TOGGLE -->
+    <button class="rain-toggle" id="rainToggle" onclick="toggleRain()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <span id="rainText">Lluvia ON</span>
+    </button>
+
     <!-- HEADER -->
     <header id="header">
         <nav>
@@ -899,15 +988,15 @@
     <!-- HERO -->
     <section class="hero" id="inicio">
         <video class="hero-video" autoplay muted loop playsinline>
-            <source src="https://res.cloudinary.com/diobgaxfl/video/upload/v1773457722/SNM_Buscare_Mau_pehcmn.mp4" type="video/mp4">
+            <source src="https://res.cloudinary.com/diobgaxfl/video/upload/v1797973630/MADLT_hero_video_h49qy9.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
         <div class="hero-gradient"></div>
         <div class="hero-content">
             <img src="https://i.ibb.co/67KN1QDX/Logo-SNM-02-2.png" alt="She No More" class="hero-logo">
-            <a href="https://www.youtube.com/watch?v=aJVngtRuEjE" target="_blank" class="hero-tagline" data-i18n="hero.tagline">Escucha Buscaré</a>
+            <a href="https://open.spotify.com/intl-es/album/6laCIVEjTpVONHgTHNVWVq" target="_blank" class="hero-tagline" data-i18n="hero.tagline">🌧️ Escucha "Más Allá de la Tormenta" ft. Anna Fiori</a>
             <div class="hero-buttons">
-                <a href="https://open.spotify.com/intl-es/album/6ysyRHDMcK4iKEgCgsyZ89?si=UO1-FllLSc--Et0ierIuIQ" target="_blank" class="btn" data-i18n="hero.btn1">Tercera Guerra Mundial</a>
+                <a href="https://open.spotify.com/intl-es/album/6laCIVEjTpVONHgTHNVWVq" target="_blank" class="btn" data-i18n="hero.btn1">Más Allá de la Tormenta</a>
                 <a href="https://www.patreon.com/cw/u79436563" target="_blank" class="btn" data-i18n="hero.btn2">Patreon</a>
                 <a href="nosotros.html" class="btn" data-i18n="hero.btn3">Nosotros</a>
                 <a href="merch.html" class="btn" data-i18n="hero.btn4">Merch</a>
@@ -944,6 +1033,15 @@
     <section class="discography" id="singles">
         <h2 class="section-title" data-i18n="singles.title">Singles</h2>
         <div class="singles-grid">
+            <!-- Más Allá de la Tormenta - NUEVO -->
+            <div class="album-card featured">
+                <a href="https://open.spotify.com/intl-es/album/6laCIVEjTpVONHgTHNVWVq" target="_blank">
+                    <span class="new-badge">NUEVO</span>
+                    <img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797973248/MADLT_cover_v2_xbaaou.jpg" alt="Más Allá de la Tormenta" class="album-cover">
+                    <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                </a>
+                <div class="album-info"><h4 class="album-title" style="color: var(--gold);">Más Allá de la Tormenta ft. Anna Fiori</h4><p class="album-year">2026</p></div>
+            </div>
             <div class="album-card">
                 <a href="https://open.spotify.com/track/610TRYYWOusuKpfDRu2ldZ?si=DqldgWTbQ4S3k_0uMRJC4w" target="_blank">
                     <img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1773460108/Buscar%C3%A9_gqxnmo.jpg" alt="Buscaré" class="album-cover">
@@ -1003,42 +1101,42 @@
             <div class="band-grid">
                 <div class="member-card">
                     <a href="https://www.instagram.com/mariancassaigne" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170495/SNM_Buscare-02_web_srjpnx.jpg" alt="Mariana Cassaigne"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972527/Mariana_1_b8vrgf.jpg" alt="Mariana Cassaigne"></div>
                     </a>
                     <h3 class="member-name">Mariana Cassaigne</h3>
                     <p class="member-role" data-i18n="role.vocals">Voz</p>
                 </div>
                 <div class="member-card">
                     <a href="https://www.instagram.com/fer_gmr" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170498/SNM_Buscare-05_web_kaqqrz.jpg" alt="Fer G. Merino"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972525/Fer_1_zjptsd.jpg" alt="Fer G. Merino"></div>
                     </a>
                     <h3 class="member-name">Fer G. Merino</h3>
                     <p class="member-role" data-i18n="role.guitar">Guitarra</p>
                 </div>
                 <div class="member-card">
                     <a href="https://www.instagram.com/eddusalmeron" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170496/SNM_Buscare-04_web_tzmgjc.jpg" alt="Eduardo Salmerón"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972525/Lalo_1_gxzowl.jpg" alt="Eduardo Salmerón"></div>
                     </a>
                     <h3 class="member-name">Eduardo Salmerón</h3>
                     <p class="member-role" data-i18n="role.guitar">Guitarra</p>
                 </div>
                 <div class="member-card">
                     <a href="https://www.instagram.com/mao.rubio28" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170495/SNM_Buscare-01_web_pqzgaz.jpg" alt="Mao Rubio"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972526/Mao_1_hbwjqw.jpg" alt="Mao Rubio"></div>
                     </a>
                     <h3 class="member-name">Mao Rubio</h3>
                     <p class="member-role" data-i18n="role.guitar">Guitarra</p>
                 </div>
                 <div class="member-card">
                     <a href="https://www.instagram.com/pablo_anduaga" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170498/SNM_Buscare-07_web_uxbpc7.jpg" alt="Pablo A. Anduaga"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972527/Pablo_1_c2erau.jpg" alt="Pablo A. Anduaga"></div>
                     </a>
                     <h3 class="member-name">Pablo A. Anduaga</h3>
                     <p class="member-role" data-i18n="role.bass">Bajo</p>
                 </div>
                 <div class="member-card">
                     <a href="https://www.instagram.com/yuyo_loera" target="_blank">
-                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1777170495/SNM_Buscare-08_web_zxyu9q.jpg" alt="Jesús Loera"></div>
+                        <div class="member-image"><img src="https://res.cloudinary.com/diobgaxfl/image/upload/v1797972529/Yuyo_bhwca8.jpg" alt="Jesús Loera"></div>
                     </a>
                     <h3 class="member-name">Jesús Loera</h3>
                     <p class="member-role" data-i18n="role.drums">Batería</p>
@@ -1299,6 +1397,40 @@
 
         // Inicializar idioma
         setLanguage(currentLang);
+
+        // ========== RAIN EFFECT ==========
+        function createRain() {
+            const container = document.getElementById('rainContainer');
+            const numberOfDrops = 100;
+
+            for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'rain-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 1 + 0.5) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                drop.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(drop);
+            }
+        }
+
+        let rainOn = true;
+        function toggleRain() {
+            const container = document.getElementById('rainContainer');
+            const text = document.getElementById('rainText');
+            rainOn = !rainOn;
+
+            if (rainOn) {
+                container.classList.remove('hidden');
+                text.textContent = 'Lluvia ON';
+            } else {
+                container.classList.add('hidden');
+                text.textContent = 'Lluvia OFF';
+            }
+        }
+
+        // Inicializar lluvia
+        createRain();
     </script>
 </body>
 </html>
