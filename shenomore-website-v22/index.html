@@ -256,15 +256,15 @@
         .hero-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(26,10,31,0.7) 0%, rgba(26,10,31,0.5) 50%, rgba(26,10,31,0.8) 100%);
+            background: linear-gradient(to bottom, rgba(10,20,32,0.7) 0%, rgba(10,20,32,0.5) 50%, rgba(10,20,32,0.8) 100%);
             z-index: 1;
         }
         .hero-gradient {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: 
-                radial-gradient(ellipse at 20% 80%, rgba(107,45,91,0.3) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(155,77,139,0.2) 0%, transparent 50%);
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(26,74,94,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(45,212,191,0.15) 0%, transparent 50%);
             z-index: 2;
             pointer-events: none;
         }
@@ -417,7 +417,7 @@
             position: absolute;
             bottom: 0; left: 0; right: 0;
             height: 40%;
-            background: linear-gradient(to top, rgba(26, 10, 31, 0.9), transparent);
+            background: linear-gradient(to top, rgba(10, 20, 32, 0.9), transparent);
             pointer-events: none;
         }
         .member-name {
@@ -462,13 +462,13 @@
             aspect-ratio: 1;
             object-fit: cover;
             border: 3px solid var(--purple-main);
-            box-shadow: 0 0 40px rgba(107, 45, 91, 0.4);
+            box-shadow: 0 0 40px rgba(26, 74, 94, 0.4);
             transition: all 0.4s ease;
             margin-bottom: 1.5rem;
         }
         .album-ep-card .album-cover:hover {
             border-color: var(--purple-light);
-            box-shadow: 0 0 60px rgba(155, 77, 139, 0.6);
+            box-shadow: 0 0 60px rgba(45, 212, 191, 0.6);
             transform: scale(1.02);
         }
         .album-ep-card .album-type {
@@ -521,14 +521,14 @@
         }
         .album-card:hover .album-cover {
             border-color: var(--purple-light);
-            box-shadow: 0 0 30px rgba(155, 77, 139, 0.5);
+            box-shadow: 0 0 30px rgba(45, 212, 191, 0.5);
         }
         .album-card .play-overlay {
             position: absolute;
             top: 0; left: 0;
             width: 100%;
             aspect-ratio: 1;
-            background: rgba(26, 10, 31, 0.7);
+            background: rgba(10, 20, 32, 0.7);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -571,8 +571,8 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: 
-                radial-gradient(ellipse at 10% 20%, rgba(107, 45, 91, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 90% 80%, rgba(155, 77, 139, 0.1) 0%, transparent 50%);
+                radial-gradient(ellipse at 10% 20%, rgba(26, 74, 94, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(45, 212, 191, 0.1) 0%, transparent 50%);
             pointer-events: none;
         }
         .about-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
@@ -605,11 +605,11 @@
         .footer-logo img {
             max-width: 300px;
             width: 70%;
-            filter: drop-shadow(0 0 30px rgba(155, 77, 139, 0.5));
+            filter: drop-shadow(0 0 30px rgba(45, 212, 191, 0.5));
             transition: all 0.3s ease;
         }
         .footer-logo img:hover {
-            filter: drop-shadow(0 0 40px rgba(155, 77, 139, 0.7));
+            filter: drop-shadow(0 0 40px rgba(45, 212, 191, 0.7));
             transform: scale(1.02);
         }
         .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
@@ -628,7 +628,7 @@
             border-color: var(--purple-accent);
             color: var(--white);
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(107, 45, 91, 0.4);
+            box-shadow: 0 10px 20px rgba(26, 74, 94, 0.4);
         }
         .footer-social svg { width: 20px; height: 20px; fill: currentColor; }
         .footer-contact { color: var(--gray); margin-bottom: 2rem; font-size: 1.1rem; }
@@ -666,7 +666,7 @@
         .show-flyer:hover {
             border-color: var(--purple-light);
             transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(107, 45, 91, 0.5);
+            box-shadow: 0 25px 50px rgba(26, 74, 94, 0.5);
         }
         .show-flyer img {
             width: 100%;
@@ -683,7 +683,7 @@
             left: 0;
             right: 0;
             padding: 1.5rem;
-            background: linear-gradient(to top, rgba(26, 10, 31, 0.95) 0%, rgba(26, 10, 31, 0.7) 50%, transparent 100%);
+            background: linear-gradient(to top, rgba(10, 20, 32, 0.95) 0%, rgba(10, 20, 32, 0.7) 50%, transparent 100%);
             text-align: center;
         }
         .show-flyer-title {
@@ -789,7 +789,7 @@
             width: 320px;
             text-align: center;
             position: relative;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(107, 45, 91, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(26, 74, 94, 0.3);
         }
         .popup-close {
             position: absolute;
@@ -806,7 +806,7 @@
         .popup-logo {
             max-width: 80px;
             margin-bottom: 1rem;
-            filter: drop-shadow(0 0 15px rgba(155, 77, 139, 0.5));
+            filter: drop-shadow(0 0 15px rgba(45, 212, 191, 0.5));
         }
         .popup-text {
             color: var(--gray);
@@ -824,7 +824,7 @@
             padding: 0.8rem 1rem;
             font-family: 'Rajdhani', sans-serif;
             font-size: 0.9rem;
-            background: rgba(26, 10, 31, 0.6);
+            background: rgba(10, 20, 32, 0.6);
             border: 2px solid var(--purple-main);
             border-radius: 50px;
             color: var(--white);
@@ -834,7 +834,7 @@
         .popup-input::placeholder { color: var(--gray); }
         .popup-input:focus {
             border-color: var(--purple-light);
-            box-shadow: 0 0 15px rgba(155, 77, 139, 0.3);
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
         }
         .popup-btn {
             width: 100%;
@@ -854,7 +854,7 @@
         .popup-btn:hover {
             background: var(--purple-light);
             border-color: var(--purple-light);
-            box-shadow: 0 0 20px rgba(155, 77, 139, 0.5);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.5);
         }
         .popup-skip {
             background: none;
@@ -1289,8 +1289,8 @@
                 'nav.shows': 'Shows',
                 'nav.merch': 'Merch',
                 'nav.contacto': 'Contacto',
-                'hero.tagline': 'Escucha Buscaré',
-                'hero.btn1': 'Tercera Guerra Mundial',
+                'hero.tagline': '🌧️ Escucha "Más Allá de la Tormenta" ft. Anna Fiori',
+                'hero.btn1': 'Más Allá de la Tormenta',
                 'hero.btn2': 'Patreon',
                 'hero.btn3': 'Nosotros',
                 'hero.btn4': 'Merch',
@@ -1329,8 +1329,8 @@
                 'nav.shows': 'Shows',
                 'nav.merch': 'Merch',
                 'nav.contacto': 'Contact',
-                'hero.tagline': 'Listen to Buscaré',
-                'hero.btn1': 'Tercera Guerra Mundial',
+                'hero.tagline': '🌧️ Listen to "Más Allá de la Tormenta" ft. Anna Fiori',
+                'hero.btn1': 'Más Allá de la Tormenta',
                 'hero.btn2': 'Patreon',
                 'hero.btn3': 'About Us',
                 'hero.btn4': 'Merch',
